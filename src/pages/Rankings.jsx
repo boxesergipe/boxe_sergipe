@@ -8,15 +8,40 @@ function Rankings() {
   const navigate = useNavigate()
   const documentos = obterDocumentosPorCategoria('ranking')
   
+  const criarBlobPdf = (pdf) => {
+    const [prefix, base64] = pdf.split(',')
+    const mime = prefix.match(/data:(.*?);/)?.[1] || 'application/pdf'
+    const bytes = atob(base64 || '')
+    const byteArray = new Uint8Array(bytes.length)
+
+    for (let i = 0; i < bytes.length; i += 1) {
+      byteArray[i] = bytes.charCodeAt(i)
+    }
+
+    return new Blob([byteArray], { type: mime })
+  }
+
   const handleBaixar = (pdf, titulo) => {
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    const blob = pdf.startsWith('data:') ? criarBlobPdf(pdf) : null
+    const url = blob ? URL.createObjectURL(blob) : pdf
     const link = document.createElement('a')
-    link.href = pdf
-    link.download = `${titulo}.pdf`
+
+    link.href = url
     link.target = '_blank'
     link.rel = 'noopener noreferrer'
+
+    if (!isMobile) {
+      link.download = `${titulo}.pdf`
+    }
+
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
+
+    if (blob) {
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    }
   }
   
   const formatarData = (data) => {

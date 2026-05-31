@@ -28,7 +28,7 @@ function Estatisticas() {
       <main className="flex-1 px-6 py-12 sm:px-10">
         {/* Hero Section */}
         <section className="max-w-4xl mx-auto mb-12 text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl text-slate-950 mb-4">
+          <h1 className="mb-4 text-4xl font-extrabold tracking-tight sm:text-5xl text-slate-950">
             Estatísticas
           </h1>
           <p className="text-lg sm:text-xl text-slate-600">
@@ -38,14 +38,14 @@ function Estatisticas() {
         
         {/* Select Dropdown */}
         <section className="max-w-4xl mx-auto mb-12 text-center">
-          <label htmlFor="categoria" className="block text-sm font-semibold text-slate-700 mb-3">
+          <label htmlFor="categoria" className="block mb-3 text-sm font-semibold text-slate-700">
             Selecione uma categoria:
           </label>
           <select
             id="categoria"
             value={categoriaEscolhida}
             onChange={handleSelectChange}
-            className="w-full md:w-64 px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-blue-600 bg-white cursor-pointer font-semibold"
+            className="w-full px-4 py-3 font-semibold bg-white border-2 rounded-lg cursor-pointer md:w-64 border-slate-300 focus:outline-none focus:border-blue-600"
           >
             <option value="">Selecione uma opção</option>
             <option value="rankings">Rankings</option>
@@ -55,20 +55,20 @@ function Estatisticas() {
         
         {/* Cards */}
         <section className="max-w-4xl mx-auto mb-12">
-          <h2 className="text-2xl font-bold text-slate-900 mb-8 text-center">Escolha uma Categoria</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <h2 className="mb-8 text-2xl font-bold text-center text-slate-900">Escolha uma Categoria</h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {/* Card Rankings */}
             <button
               onClick={() => handleCardClick('/estatisticas/rankings')}
-              className="group p-8 bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-300 rounded-xl hover:shadow-xl hover:border-blue-500 transition cursor-pointer transform hover:-translate-y-2"
+              className="p-8 transition transform border-2 border-blue-300 cursor-pointer group bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl hover:shadow-xl hover:border-blue-500 hover:-translate-y-2"
             >
               <div className="flex items-center justify-center mb-4">
-                <div className="p-4 bg-blue-600 text-white rounded-full group-hover:bg-blue-700 transition">
+                <div className="p-4 text-white transition bg-blue-600 rounded-full group-hover:bg-blue-700">
                   <BarChart2 size={32} />
                 </div>
               </div>
-              <h3 className="text-2xl font-bold text-blue-900 mb-2">Rankings</h3>
-              <p className="text-blue-700 text-sm">
+              <h3 className="mb-2 text-2xl font-bold text-blue-900">Rankings</h3>
+              <p className="text-sm text-blue-700">
                 Acesse os rankings oficiais de atletas e equipes.
               </p>
             </button>
@@ -76,15 +76,15 @@ function Estatisticas() {
             {/* Card Resultados */}
             <button
               onClick={() => handleCardClick('/estatisticas/resultados')}
-              className="group p-8 bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-300 rounded-xl hover:shadow-xl hover:border-green-500 transition cursor-pointer transform hover:-translate-y-2"
+              className="p-8 transition transform border-2 border-green-300 cursor-pointer group bg-gradient-to-br from-green-50 to-green-100 rounded-xl hover:shadow-xl hover:border-green-500 hover:-translate-y-2"
             >
               <div className="flex items-center justify-center mb-4">
-                <div className="p-4 bg-green-600 text-white rounded-full group-hover:bg-green-700 transition">
+                <div className="p-4 text-white transition bg-green-600 rounded-full group-hover:bg-green-700">
                   <Zap size={32} />
                 </div>
               </div>
-              <h3 className="text-2xl font-bold text-green-900 mb-2">Resultados</h3>
-              <p className="text-green-700 text-sm">
+              <h3 className="mb-2 text-2xl font-bold text-green-900">Resultados</h3>
+              <p className="text-sm text-green-700">
                 Confira os resultados das competições.
               </p>
             </button>
