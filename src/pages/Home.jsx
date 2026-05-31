@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import ActionButton from '../components/ActionButton'
+
 
 function Home() {
   return (
@@ -15,7 +16,7 @@ function Home() {
               <div className="grid grid-cols-1 lg:grid-cols-2">
                 {/* Texto */}
                 <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-14">
-                  <span className="inline-flex px-4 py-2 text-sm font-bold text-blue-950">
+                  <span className="inline-flex px-4 py-2 text-xl font-bold text-blue-950 sm:text-2xl md:text-3xl">
                     Federação Sergipana de Boxe
                   </span>
 
@@ -36,18 +37,12 @@ function Home() {
                     esportiva e divulgação das ações realizadas em todo o estado.
                   </p>
 
-                  <div className="flex flex-col gap-3 mt-8 sm:flex-row">
-                    <ActionButton onClick={() => alert('Em breve!')}>
-                      Conheça a Federação
-                    </ActionButton>
-
-                    <a
-                      href="/estatisticas"
-                      className="inline-flex items-center justify-center px-6 py-3 text-sm font-bold text-blue-900 transition border-2 border-blue-900 rounded-full hover:bg-blue-900 hover:text-white"
-                    >
-                      Ver Estatísticas
-                    </a>
-                  </div>
+                  <Link
+                    to="/estatisticas"
+                    className="inline-flex items-center justify-center px-6 py-3 mt-8 text-sm font-bold text-white transition bg-blue-900 border-2 border-blue-900 rounded-full hover:bg-blue-800 hover:border-blue-800"
+                  >
+                    Estatísticas
+                  </Link> 
                 </div>
 
                 {/* Imagem */}
@@ -59,7 +54,6 @@ function Home() {
                   />
 
                   <div className="absolute inset-0 bg-gradient-to-t from-blue-950/70 via-blue-950/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-blue-950/20" />
-
                 </div>
               </div>
             </div>
