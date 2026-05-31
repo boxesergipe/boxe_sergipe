@@ -8,13 +8,16 @@ export default function Header() {
  const links = [
   { nome: "A Federação", href: "/federacao" },
   { nome: "Boxe", href: "/boxe" },
+  { nome: "Estatísticas", href: "/estatisticas" },
   { nome: "Notícias", href: "/noticias" },
-  { nome: "Atletas", href: "/atletas" },
   { nome: "Calendário", href: "/calendario" },
   { nome: "Transparência", href: "/transparencia" },
   { nome: "Competições", href: "/competicoes" },
   { nome: "Contato", href: "/contato" },
 ];
+
+    
+  
 
   return (
     <header className="w-full bg-white border-b shadow-sm border-slate-200">
