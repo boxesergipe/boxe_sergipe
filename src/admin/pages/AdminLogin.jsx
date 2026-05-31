@@ -69,6 +69,14 @@ export const AdminLogin = () => {
               {carregando ? 'Autenticando...' : 'Entrar'}
             </button>
           </form>
+
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="w-full mt-4 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-4 rounded-lg transition"
+          >
+            Voltar para a página principal
+          </button>
           
           {/* Footer */}
           <div className="mt-8 p-4 bg-blue-50 rounded-lg text-center">
