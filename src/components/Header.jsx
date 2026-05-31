@@ -1,27 +1,123 @@
-import React from 'react'
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Menu, X, Search } from "lucide-react";
 
-function Header({ title = 'FSBOXE', subtitle = 'Federação Sergipana de Boxe', actionLabel, onAction }) {
+export default function Header() {
+  const [menuAberto, setMenuAberto] = useState(false);
+
+ const links = [
+  { nome: "A Federação", href: "/federacao" },
+  { nome: "Boxe", href: "/boxe" },
+  { nome: "Notícias", href: "/noticias" },
+  { nome: "Atletas", href: "/atletas" },
+  { nome: "Calendário", href: "/calendario" },
+  { nome: "Transparência", href: "/transparencia" },
+  { nome: "Competições", href: "/competicoes" },
+  { nome: "Contato", href: "/contato" },
+];
+
   return (
-    <header className="bg-indigo-700 text-white">
-      <div className="mx-auto max-w-6xl px-6 py-8 sm:px-10">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="text-center sm:text-left">
-            <h1 className="text-2xl font-semibold">{title}</h1>
-            <p className="mt-2 text-sm text-indigo-100/90">{subtitle}</p>
+    <header className="w-full bg-white border-b shadow-sm border-slate-200">
+      {/* Faixa superior */}
+      <div className="text-sm text-white bg-blue-900">
+        <div className="flex flex-col gap-1 px-4 py-2 mx-auto max-w-7xl md:flex-row md:items-center md:justify-between">
+          <span>Federação Sergipana de Boxe</span>
+
+          <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-6 text-white/90">
+            <span>Atendimento: segunda a sexta</span>
+            <span>Aracaju - Sergipe</span>
           </div>
-          {actionLabel && onAction && (
-            <button
-              type="button"
-              onClick={onAction}
-              className="rounded-2xl bg-white px-5 py-3 text-indigo-700 font-semibold transition hover:bg-slate-100"
-            >
-              {actionLabel}
-            </button>
-          )}
         </div>
       </div>
-    </header>
-  )
-}
 
-export default Header
+      {/* Cabeçalho principal */}
+      <div className="px-4 mx-auto max-w-7xl">
+        <div className="flex items-center justify-between h-24">
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-3">
+            <div className="h-10 overflow-hidden border rounded-sm shadow-sm w-14 border-slate-200">
+              <div className="w-full h-full grid grid-cols-[40%_60%]">
+                <div className="flex items-center justify-center bg-blue-800">
+                  <div className="grid grid-cols-2 gap-0.5">
+                    <span className="w-1.5 h-1.5 bg-white rounded-full" />
+                    <span className="w-1.5 h-1.5 bg-white rounded-full" />
+                    <span className="w-1.5 h-1.5 bg-white rounded-full" />
+                    <span className="w-1.5 h-1.5 bg-white rounded-full" />
+                    <span className="w-1.5 h-1.5 bg-white rounded-full col-span-2 mx-auto" />
+                  </div>
+                </div>
+
+                <div className="grid grid-rows-4">
+                  <div className="bg-green-600" />
+                  <div className="bg-yellow-400" />
+                  <div className="bg-green-600" />
+                  <div className="bg-yellow-400" />
+                </div>
+              </div>
+            </div>
+
+            <div className="leading-tight">
+              <h1 className="text-2xl italic font-black tracking-tight text-blue-900 md:text-3xl">
+                Boxe de Sergipe
+              </h1>
+              <p className="text-xs md:text-sm text-slate-600 uppercase tracking-[0.2em]">
+                Federação Sergipana
+              </p>
+            </div>
+          </Link>
+
+          {/* Busca e botão mobile */}
+          <div className="flex items-center gap-3">
+            <button
+              className="items-center hidden gap-2 px-4 py-2 text-sm transition border rounded-full md:flex border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"
+              type="button"
+            >
+              <Search size={16} />
+              Buscar
+            </button>
+
+            <button
+              className="p-2 text-blue-900 border rounded-lg md:hidden border-slate-200"
+              onClick={() => setMenuAberto(!menuAberto)}
+              type="button"
+              aria-label="Abrir menu"
+            >
+              {menuAberto ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Menu desktop */}
+        <nav className="items-center justify-center hidden border-t md:flex border-slate-100">
+          {links.map((link) => (
+            <Link
+              key={link.nome}
+              to={link.href}
+              className="px-4 py-4 text-sm font-bold tracking-wide uppercase transition text-slate-700 hover:text-blue-900 hover:bg-slate-50"
+            >
+              {link.nome}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Menu mobile */}
+        {menuAberto && (
+          <nav className="py-3 border-t md:hidden border-slate-100">
+            <div className="flex flex-col">
+              {links.map((link) => (
+                <Link
+                  key={link.nome}
+                  to={link.href}
+                  onClick={() => setMenuAberto(false)}
+                  className="px-2 py-3 text-sm font-bold tracking-wide uppercase text-slate-700 hover:text-blue-900"
+                >
+                  {link.nome}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}
