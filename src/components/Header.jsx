@@ -60,7 +60,7 @@ export default function Header() {
 
             <div className="leading-tight">
               <h1 className="text-2xl italic font-black tracking-tight text-blue-900 md:text-3xl">
-                Boxe de Sergipe
+                Boxe Sergipe
               </h1>
               <p className="text-xs md:text-sm text-slate-600 uppercase tracking-[0.2em]">
                 Federação Sergipana

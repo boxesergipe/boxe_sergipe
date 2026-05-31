@@ -21,7 +21,7 @@ function Home() {
                   </span>
 
                   <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl text-slate-950">
-                    Boxe de Sergipe
+                    Boxe Sergipe
                   </h1>
 
                   <p className="mt-6 text-lg leading-8 text-slate-600">
@@ -59,7 +59,67 @@ function Home() {
             </div>
           </div>
         </section>
+        {/* Card grande com imagem */}
+        <section className="px-6 pb-16 sm:px-10">
+          <div className="max-w-6xl mx-auto overflow-hidden bg-white border shadow-lg rounded-3xl border-slate-200">
+            <div className="grid grid-cols-1 md:grid-cols-2">
+              <div className="relative min-h-[280px] md:min-h-[420px]">
+                <img
+                  src="/images/melhorAtleta2.png"
+                  alt="Boxe de Sergipe"
+                  className="absolute inset-0 object-cover w-full h-full"
+                />
 
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/70 via-transparent to-transparent" />
+              </div>
+
+              <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
+                <span className="inline-flex px-4 py-2 text-sm font-bold text-blue-900 uppercase bg-yellow-300 rounded-full w-fit">
+                  Esporte, disciplina e transformação
+                </span>
+
+                <h2 className="mt-5 text-3xl font-extrabold leading-tight text-slate-950 sm:text-4xl">
+                  O boxe sergipano em constante evolução
+                </h2>
+
+                <p className="mt-5 text-base leading-7 text-slate-600">
+                  O Boxe de Sergipe fortalece a prática esportiva por meio de
+                  treinamentos, competições, projetos sociais e incentivo aos atletas
+                  que representam o estado.
+                </p>
+
+                <p className="mt-4 text-base leading-7 text-slate-600">
+                  A federação trabalha para ampliar oportunidades, promover eventos e
+                  valorizar a trajetória de cada atleta, treinador e equipe envolvida
+                  com a modalidade.
+                </p>
+
+                <div className="grid grid-cols-1 gap-4 mt-8 sm:grid-cols-3">
+                  <div className="p-4 rounded-2xl bg-blue-50">
+                    <p className="text-2xl font-extrabold text-blue-900">01</p>
+                    <p className="mt-1 text-sm font-semibold text-slate-600">
+                      Formação esportiva
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-green-50">
+                    <p className="text-2xl font-extrabold text-green-700">02</p>
+                    <p className="mt-1 text-sm font-semibold text-slate-600">
+                      Competições oficiais
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-yellow-50">
+                    <p className="text-2xl font-extrabold text-yellow-600">03</p>
+                    <p className="mt-1 text-sm font-semibold text-slate-600">
+                      Valorização dos atletas
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
         {/* Cards informativos */}
         <section className="px-6 pb-16 sm:px-10">
           <div className="grid max-w-6xl grid-cols-1 gap-6 mx-auto md:grid-cols-3">
