@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, Search } from "lucide-react";
+import { Menu, X, Search, Lock } from "lucide-react";
 
 export default function Header() {
   const [menuAberto, setMenuAberto] = useState(false);
@@ -71,6 +71,15 @@ export default function Header() {
 
           {/* Busca e botão mobile */}
           <div className="flex items-center gap-3">
+            <Link
+              to="/admin/login"
+              className="items-center hidden gap-2 px-4 py-2 text-sm font-semibold transition border rounded-full md:flex border-green-600 text-green-600 bg-green-50 hover:bg-green-100 hover:border-green-700"
+              title="Painel Administrativo"
+            >
+              <Lock size={16} />
+              Admin
+            </Link>
+
             <button
               className="items-center hidden gap-2 px-4 py-2 text-sm transition border rounded-full md:flex border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"
               type="button"
@@ -107,6 +116,14 @@ export default function Header() {
         {menuAberto && (
           <nav className="py-3 border-t md:hidden border-slate-100">
             <div className="flex flex-col">
+              <Link
+                to="/admin/login"
+                onClick={() => setMenuAberto(false)}
+                className="px-2 py-3 text-sm font-bold tracking-wide uppercase text-green-600 hover:text-green-800 flex items-center gap-2"
+              >
+                <Lock size={16} />
+                Admin
+              </Link>
               {links.map((link) => (
                 <Link
                   key={link.nome}
