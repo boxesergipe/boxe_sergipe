@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -6,7 +7,30 @@ import { obterDocumentosPorCategoria } from '../services/documentosService'
 
 function Rankings() {
   const navigate = useNavigate()
-  const documentos = obterDocumentosPorCategoria('ranking')
+  const [documentos, setDocumentos] = useState([])
+
+  useEffect(() => {
+    const carregarDocumentos = () => {
+      setDocumentos(obterDocumentosPorCategoria('ranking'))
+    }
+
+    carregarDocumentos()
+
+    const handleStorageChange = (event) => {
+      if (event.key === 'boxe_documentos') {
+        carregarDocumentos()
+      }
+    }
+
+    const handleFocus = () => carregarDocumentos()
+
+    window.addEventListener('storage', handleStorageChange)
+    window.addEventListener('focus', handleFocus)
+    return () => {
+      window.removeEventListener('storage', handleStorageChange)
+      window.removeEventListener('focus', handleFocus)
+    }
+  }, [])
   
   const criarBlobPdf = (pdf) => {
     const [prefix, base64] = pdf.split(',')

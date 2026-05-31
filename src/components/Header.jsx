@@ -27,7 +27,6 @@ export default function Header() {
           <span>Federação Sergipana de Boxe</span>
 
           <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-6 text-white/90">
-            <span>Atendimento: segunda a sexta</span>
             <span>Aracaju - Sergipe</span>
           </div>
         </div>
@@ -73,7 +72,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               to="/admin/login"
-              className="items-center hidden gap-2 px-4 py-2 text-sm font-semibold transition border rounded-full md:flex border-green-600 text-green-600 bg-green-50 hover:bg-green-100 hover:border-green-700"
+              className="items-center hidden gap-2 px-4 py-2 text-sm font-semibold text-green-600 transition border border-green-600 rounded-full md:flex bg-green-50 hover:bg-green-100 hover:border-green-700"
               title="Painel Administrativo"
             >
               <Lock size={16} />
@@ -119,7 +118,7 @@ export default function Header() {
               <Link
                 to="/admin/login"
                 onClick={() => setMenuAberto(false)}
-                className="px-2 py-3 text-sm font-bold tracking-wide uppercase text-green-600 hover:text-green-800 flex items-center gap-2"
+                className="flex items-center gap-2 px-2 py-3 text-sm font-bold tracking-wide text-green-600 uppercase hover:text-green-800"
               >
                 <Lock size={16} />
                 Admin
