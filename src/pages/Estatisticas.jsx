@@ -19,7 +19,7 @@ function Estatisticas() {
     {
       id: 1,
       tipo: 'ranking',
-      titulo: 'RANKING MIRIM MASCULINO 2025',
+      titulo: 'RANKING MIRIM MASCULINO, INFANTIL MASCULINO E FEMININO 2025',
       data: '2025',
       ano: '2025',
       tags: ['Ranking', 'Estadual', 'Atletas'],
@@ -37,7 +37,7 @@ function Estatisticas() {
      {
       id: 3,
       tipo: 'resultado',
-      titulo: 'RESULTADO DO CAMPEONATO SERGIPANO MASCULINO E FEMININO CADETE 2025 ',
+      titulo: 'RESULTADO DO CAMPEONATO SERGIPANO MASCULINO E FEMININO CADETE 2025',
       data: '2025',
       ano: '2025',
       tags: ['Resultado', 'CAMPEONATO SERGIPANO', 'CADETE'],
@@ -50,7 +50,7 @@ function Estatisticas() {
         data: '2025',
         ano: '2025',
         tags: ['Resultado', 'CAMPEONATO SERGIPANO', 'JUVENIL'],
-        arquivo: 'documents/estatisticas/RESULTADOS_DO_CAMPEONATO_SERGIPANO_JUVENIL_2025.pdf',
+        arquivo: 'documents/estatisticas/RESULTADOS_DO_CAMPEONATO_SERGIPANO_CADETE_2025.pdf',
     }
 
   ]
