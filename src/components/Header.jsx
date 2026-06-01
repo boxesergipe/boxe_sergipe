@@ -16,9 +16,6 @@ export default function Header() {
   { nome: "Contato", href: "/contato" },
 ];
 
-    
-  
-
   return (
     <header className="w-full bg-white border-b shadow-sm border-slate-200">
       {/* Faixa superior */}

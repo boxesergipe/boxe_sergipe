@@ -1,241 +1,299 @@
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import React, { useMemo, useState } from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import { BarChart2, Zap, FileText, Download, Eye, Calendar } from 'lucide-react'
+import {
+  BarChart2,
+  Trophy,
+  Download,
+  Calendar,
+  Search,
+  FileText,
+  Tag,
+} from 'lucide-react'
 
 function Estatisticas() {
-  const navigate = useNavigate()
-  const [categoriaEscolhida, setCategoriaEscolhida] = useState('')
+  const [anoSelecionado, setAnoSelecionado] = useState('')
+  const [tipoSelecionado, setTipoSelecionado] = useState('')
 
-//   ARRAY COM OS ARQUIVOS ALTERAR AQUI
   const documentos = [
     {
       id: 1,
       tipo: 'ranking',
-      titulo: 'Ranking Estadual',
-      descricao: 'Documento oficial com a classificação dos atletas do Boxe de Sergipe.',
-      data: '2026',
-      arquivo: '/documents/TEST.pdf',
+      titulo: 'RANKING MIRIM MASCULINO 2025',
+      data: '2025',
+      ano: '2025',
+      tags: ['Ranking', 'Estadual', 'Atletas'],
+      arquivo: '/documents/estatisticas/RANKING_MIRIM_E_INFANTIL2025.pdf',
     },
     {
       id: 2,
       tipo: 'resultado',
-      titulo: 'Resultados do Campeonato Sergipano 2026',
-      descricao: 'Resultados oficiais das lutas realizadas no campeonato estadual.',
-      data: '2026',
-      arquivo: '/documents/TEST.pdf',
+      titulo: 'RESULTADO DO CAMPEONATO SERGIPANO MASCULINO E FEMININO ELITE 2025',
+      data: '2025',
+      ano: '2025',
+      tags: ['Resultado', 'Campeonato', 'Sergipano','Elite', 'FEMININO'],
+      arquivo: '/documents/estatisticas/RESULTADOS_DO_CAMPEONATO_SERGIPANOS_ELITE_FEMININO_MASCULINO.pdf',
     },
+     {
+      id: 3,
+      tipo: 'resultado',
+      titulo: 'RESULTADO DO CAMPEONATO SERGIPANO MASCULINO E FEMININO CADETE 2025 ',
+      data: '2025',
+      ano: '2025',
+      tags: ['Resultado', 'CAMPEONATO SERGIPANO', 'CADETE'],
+      arquivo: 'documents/estatisticas/RESULTADOS_DO_CAMPEONATO_SERGIPANO_CADETE_2025.pdf',
+    },
+    {
+        id: 4,
+        tipo: 'resultado',
+        titulo: 'RESULTADO DO CAMPEONATO SERGIPANO MASCULINO E FEMININO JUVENIL 2025 ',
+        data: '2025',
+        ano: '2025',
+        tags: ['Resultado', 'CAMPEONATO SERGIPANO', 'JUVENIL'],
+        arquivo: 'documents/estatisticas/RESULTADOS_DO_CAMPEONATO_SERGIPANO_JUVENIL_2025.pdf',
+    }
+
   ]
 
-  const rankings = documentos.filter((doc) => doc.tipo === 'ranking')
-  const resultados = documentos.filter((doc) => doc.tipo === 'resultado')
+ 
+  const anosDisponiveis = useMemo(() => {
+    return [...new Set(documentos.map((doc) => doc.ano))].sort((a, b) => b - a)
+  }, [documentos])
 
-  const handleSelectChange = (e) => {
-    const categoria = e.target.value
-    setCategoriaEscolhida(categoria)
+  const documentosFiltrados = documentos.filter((doc) => {
+    const filtroAno = anoSelecionado ? doc.ano === anoSelecionado : true
+    const filtroTipo = tipoSelecionado ? doc.tipo === tipoSelecionado : true
 
-    if (categoria === 'rankings') {
-      navigate('/estatisticas/rankings')
-    } else if (categoria === 'resultados') {
-      navigate('/estatisticas/resultados')
-    }
-  }
+    return filtroAno && filtroTipo
+  })
 
-  const handleCardClick = (rota) => {
-    navigate(rota)
+  const rankings = documentosFiltrados.filter((doc) => doc.tipo === 'ranking')
+  const resultados = documentosFiltrados.filter((doc) => doc.tipo === 'resultado')
+
+  const formatarData = (data) => {
+    return new Date(data + 'T00:00:00').toLocaleDateString('pt-BR')
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-white text-slate-900">
+    <div className="flex flex-col min-h-screen bg-slate-50 text-slate-900">
       <Header actionLabel="Fale com a gente" onAction={() => alert('Contato enviado!')} />
 
       <main className="flex-1 px-6 py-12 sm:px-10">
-        {/* Hero Section */}
-        <section className="max-w-4xl mx-auto mb-12 text-center">
-          <span className="inline-block px-4 py-2 mb-4 text-sm font-bold text-white uppercase bg-blue-900 rounded-full">
-            Boxe Sergipe
+        {/* Hero */}
+        <section className="max-w-5xl mx-auto mb-12 text-center">
+          <span className="inline-flex px-4 py-2 mb-4 text-sm font-bold text-blue-900 uppercase bg-yellow-300 rounded-full">
+            Documentos oficiais
           </span>
 
-          <h1 className="mb-4 text-3xl font-extrabold tracking-tight sm:text-5xl text-slate-950">
-                VERIFIQUE O RANKING E O RESULTADO ANUAL
+          <h1 className="mb-4 text-4xl font-extrabold tracking-tight sm:text-5xl text-slate-950">
+            Estatísticas
           </h1>
 
-          <p className="text-lg sm:text-xl text-slate-600">
-            Acesse rankings oficiais, resultados de competições e documentos estatísticos do Boxe de Sergipe.
+          <p className="max-w-3xl mx-auto text-lg sm:text-xl text-slate-600">
+            Acesse rankings, resultados de competições e documentos estatísticos
+            oficiais do Boxe de Sergipe.
           </p>
         </section>
 
-        {/* Select Dropdown */}
-        {/* <section className="max-w-4xl mx-auto mb-12 text-center">
-          <label htmlFor="categoria" className="block mb-3 text-sm font-semibold text-slate-700">
-            Selecione uma categoria:
-          </label>
+        {/* Filtros */}
+        <section className="max-w-5xl mx-auto mb-12">
+          <div className="p-6 bg-white border shadow-sm rounded-2xl border-slate-200">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-3 text-white bg-blue-900 rounded-xl">
+                <Search size={22} />
+              </div>
 
-          <select
-            id="categoria"
-            value={categoriaEscolhida}
-            onChange={handleSelectChange}
-            className="w-full px-4 py-3 font-semibold bg-white border-2 rounded-lg cursor-pointer md:w-72 border-slate-300 focus:outline-none focus:border-blue-600"
-          >
-            <option value="">Selecione uma opção</option>
-            <option value="rankings">Rankings</option>
-            <option value="resultados">Resultados</option>
-          </select>
-        </section> */}
-            {/* Select Dropdown */ }
+              <div>
+                <h2 className="text-xl font-extrabold text-slate-950">
+                  Pesquisar documentos
+                </h2>
+                <p className="text-sm text-slate-600">
+                  Filtre os documentos por ano ou categoria.
+                </p>
+              </div>
+            </div>
 
-            
-        {/* Cards
-        <section className="max-w-4xl mx-auto mb-16">
-          <h2 className="mb-8 text-2xl font-bold text-center text-slate-900">
-            Escolha uma Categoria
-          </h2>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="ano"
+                  className="block mb-2 text-sm font-bold text-slate-700"
+                >
+                  Pesquisar por ano
+                </label>
 
+                <select
+                  id="ano"
+                  value={anoSelecionado}
+                  onChange={(e) => setAnoSelecionado(e.target.value)}
+                  className="w-full px-4 py-3 font-semibold bg-white border-2 rounded-lg cursor-pointer border-slate-300 focus:outline-none focus:border-blue-600"
+                >
+                  <option value="">Todos os anos</option>
+                  {anosDisponiveis.map((ano) => (
+                    <option key={ano} value={ano}>
+                      {ano}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="tipo"
+                  className="block mb-2 text-sm font-bold text-slate-700"
+                >
+                  Categoria
+                </label>
+
+                <select
+                  id="tipo"
+                  value={tipoSelecionado}
+                  onChange={(e) => setTipoSelecionado(e.target.value)}
+                  className="w-full px-4 py-3 font-semibold bg-white border-2 rounded-lg cursor-pointer border-slate-300 focus:outline-none focus:border-blue-600"
+                >
+                  <option value="">Rankings e Resultados</option>
+                  <option value="ranking">Apenas Rankings</option>
+                  <option value="resultado">Apenas Resultados</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Cards resumo */}
+        <section className="max-w-5xl mx-auto mb-12">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <button
-              onClick={() => handleCardClick('/estatisticas/rankings')}
-              className="p-8 transition transform border-2 border-blue-300 cursor-pointer group bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl hover:shadow-xl hover:border-blue-500 hover:-translate-y-2"
-            >
-              <div className="flex items-center justify-center mb-4">
-                <div className="p-4 text-white transition bg-blue-600 rounded-full group-hover:bg-blue-700">
-                  <BarChart2 size={32} />
+            <div className="p-6 bg-white border-l-4 border-blue-700 shadow-sm rounded-2xl">
+              <div className="flex items-center gap-4">
+                <div className="p-4 text-white bg-blue-700 rounded-full">
+                  <BarChart2 size={28} />
+                </div>
+
+                <div>
+                  <h3 className="text-2xl font-extrabold text-blue-900">
+                    Rankings
+                  </h3>
+                  <p className="text-sm text-slate-600">
+                    {rankings.length} documento(s) encontrado(s)
+                  </p>
                 </div>
               </div>
+            </div>
 
-              <h3 className="mb-2 text-2xl font-bold text-blue-900">Rankings</h3>
+            <div className="p-6 bg-white border-l-4 border-green-700 shadow-sm rounded-2xl">
+              <div className="flex items-center gap-4">
+                <div className="p-4 text-white bg-green-700 rounded-full">
+                  <Trophy size={28} />
+                </div>
 
-              <p className="text-sm text-blue-700">
-                Acesse os rankings oficiais de atletas e equipes.
-              </p>
-            </button>
-
-            <button
-              onClick={() => handleCardClick('/estatisticas/resultados')}
-              className="p-8 transition transform border-2 border-green-300 cursor-pointer group bg-gradient-to-br from-green-50 to-green-100 rounded-xl hover:shadow-xl hover:border-green-500 hover:-translate-y-2"
-            >
-              <div className="flex items-center justify-center mb-4">
-                <div className="p-4 text-white transition bg-green-600 rounded-full group-hover:bg-green-700">
-                  <Zap size={32} />
+                <div>
+                  <h3 className="text-2xl font-extrabold text-green-900">
+                    Resultados
+                  </h3>
+                  <p className="text-sm text-slate-600">
+                    {resultados.length} documento(s) encontrado(s)
+                  </p>
                 </div>
               </div>
-
-              <h3 className="mb-2 text-2xl font-bold text-green-900">Resultados</h3>
-
-              <p className="text-sm text-green-700">
-                Confira os resultados das competições.
-              </p>
-            </button>
+            </div>
           </div>
-        </section> */}
+        </section>
 
-        {/* Área de Downloads */}
+        {/* Lista de documentos */}
         <section className="max-w-6xl mx-auto">
-          <div className="mb-10 text-center">
-            <h2 className="text-3xl font-extrabold text-slate-950">
-              DOCUMENTOS OFICIAIS PARA DOWNLOAD
-            </h2>
-
-            <p className="max-w-2xl mx-auto mt-3 text-slate-600">
-              Baixe os documentos oficiais disponíveis em PDF.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <DocumentosGrupo
-              titulo="Rankings"
-              descricao="Documentos oficiais com classificação de atletas e equipes."
-              cor="blue"
-              documentos={rankings}
-            />
-
-            <DocumentosGrupo
-              titulo="Resultados"
-              descricao="Documentos oficiais com resultados de competições."
-              cor="green"
-              documentos={resultados}
-            />
-          </div>
+          {documentosFiltrados.length === 0 ? (
+            <div className="p-10 text-center bg-white border shadow-sm rounded-2xl border-slate-200">
+              <FileText className="mx-auto mb-4 text-slate-400" size={44} />
+              <h2 className="text-2xl font-extrabold text-slate-900">
+                Nenhum documento encontrado
+              </h2>
+              <p className="mt-2 text-slate-600">
+                Tente selecionar outro ano ou outra categoria.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {documentosFiltrados.map((doc) => (
+                <DocumentoCard
+                  key={doc.id}
+                  documento={doc}
+                  formatarData={formatarData}
+                />
+              ))}
+            </div>
+          )}
         </section>
       </main>
 
-      <Footer>© 2026 Federação Sergipana de Boxe | Todos os direitos reservados</Footer>
+      <Footer>
+        © 2026 Federação Sergipana de Boxe | Todos os direitos reservados
+      </Footer>
     </div>
   )
 }
 
-function DocumentosGrupo({ titulo, descricao, cor, documentos }) {
-  const cores = {
-    blue: {
-      borda: 'border-blue-200',
-      fundo: 'bg-blue-50',
-      texto: 'text-blue-900',
-      botao: 'bg-blue-700 hover:bg-blue-800',
-      icone: 'bg-blue-700',
-    },
-    green: {
-      borda: 'border-green-200',
-      fundo: 'bg-green-50',
-      texto: 'text-green-900',
-      botao: 'bg-green-700 hover:bg-green-800',
-      icone: 'bg-green-700',
-    },
-  }
-
-  const tema = cores[cor]
+function DocumentoCard({ documento, formatarData }) {
+  const isRanking = documento.tipo === 'ranking'
 
   return (
-    <div className={`p-6 border-2 rounded-2xl ${tema.borda} ${tema.fundo}`}>
-      <div className="flex items-start gap-4 mb-6">
-        <div className={`p-3 text-white rounded-xl ${tema.icone}`}>
-          <FileText size={28} />
-        </div>
+    <article className="overflow-hidden transition bg-white border shadow-sm rounded-2xl border-slate-200 hover:shadow-lg">
+      <div
+        className={`h-2 ${
+          isRanking ? 'bg-blue-700' : 'bg-green-700'
+        }`}
+      />
 
-        <div>
-          <h3 className={`text-2xl font-extrabold ${tema.texto}`}>{titulo}</h3>
-          <p className="mt-1 text-sm text-slate-600">{descricao}</p>
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        {documentos.map((doc) => (
-          <article
-            key={doc.id}
-            className="p-5 bg-white border shadow-sm rounded-xl border-slate-200"
+      <div className="p-6">
+        <div className="flex flex-wrap items-center gap-3 mb-4">
+          <span
+            className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-extrabold uppercase ${
+              isRanking
+                ? 'bg-blue-100 text-blue-900'
+                : 'bg-green-100 text-green-900'
+            }`}
           >
-            <div className="flex items-center gap-2 mb-2 text-sm text-slate-500">
-              <Calendar size={16} />
-              <span>{doc.data}</span>
-            </div>
+            {isRanking ? <BarChart2 size={14} /> : <Trophy size={14} />}
+            {isRanking ? 'Ranking' : 'Resultado'}
+          </span>
 
-            <h4 className="text-lg font-bold text-slate-950">{doc.titulo}</h4>
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500">
+            <Calendar size={16} />
+             {documento.ano}
+          </span>
+        </div>
 
-            <p className="mt-2 text-sm leading-6 text-slate-600">{doc.descricao}</p>
+        <h2 className="text-xl font-extrabold leading-tight text-slate-950">
+          {documento.titulo}
+        </h2>
 
-            <div className="flex flex-col gap-3 mt-5 sm:flex-row">
-              <a
-                href={doc.arquivo}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold text-white transition rounded-lg bg-slate-700 hover:bg-slate-800"
-              >
-                <Eye size={16} />
-                Visualizar
-              </a>
+        <div className="flex flex-wrap gap-2 mt-4">
+          {documento.tags.map((tag) => (
+            <span
+              key={tag}
+              className="inline-flex items-center gap-1 px-3 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-700"
+            >
+              <Tag size={12} />
+              {tag}
+            </span>
+          ))}
+        </div>
 
-              <a
-                href={doc.arquivo}
-                download
-                className={`inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold text-white transition rounded-lg ${tema.botao}`}
-              >
-                <Download size={16} />
-                Baixar PDF
-              </a>
-            </div>
-          </article>
-        ))}
+        <div className="mt-6">
+          <a
+            href={documento.arquivo}
+            download
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-extrabold text-white transition sm:w-auto ${
+              isRanking
+                ? 'bg-blue-700 hover:bg-blue-800'
+                : 'bg-green-700 hover:bg-green-800'
+            }`}
+          >
+            <Download size={18} />
+            Baixar PDF
+          </a>
+        </div>
       </div>
-    </div>
+    </article>
   )
 }
 
