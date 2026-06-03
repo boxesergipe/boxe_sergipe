@@ -32,7 +32,7 @@ function Estatisticas() {
       data: '2025',
       ano: '2025',
       tags: ['Resultado', 'Campeonato', 'Sergipano','Elite', 'FEMININO'],
-      arquivo: '/documents/estatisticas/RESULTADOS_DO_CAMPEONATO_SERGIPANOS_ELITE_FEMININO_MASCULINO.pdf',
+      arquivo: '/documents/estatisticas/RESULTADOS_DO_CAMPEONATO_SERGIPANOS_ELIte.pdf',
     },
      {
       id: 3,
