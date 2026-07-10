@@ -50,7 +50,7 @@ function Estatisticas() {
         data: '2025',
         ano: '2025',
         tags: ['Resultado', 'CAMPEONATO SERGIPANO', 'JUVENIL'],
-        arquivo: 'documents/estatisticas/RESULTADOS_DO_CAMPEONATO_SERGIPANO_CADETE_2025.pdf',
+        arquivo: 'documents/estatisticas/RESULTADO_DO_CAMPEONATO_SERGIPANO_JUVENIL_2025_copy.pdf',
     }
 
   ]
