@@ -22,11 +22,15 @@ function Home() {
             </span>
           </a>
           <a
-            href="#negociacao"
-            className="inline-flex items-center gap-2 rounded-full bg-[#ff0000] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#cc0000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff0000]"
+              href="https://wa.me/5579999162633"
+              target="_blank"
+            rel="noopener noreferrer"
           >
-            Tenho interesse <ArrowUpRight size={17} aria-hidden="true" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#d33325] text-white">
+              <Globe2 size={22} aria-hidden="true" />
+            </span>
           </a>
+          
         </div>
       </header>
 
